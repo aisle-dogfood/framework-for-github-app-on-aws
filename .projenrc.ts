@@ -122,6 +122,12 @@ export const project = new awscdk.AwsCdkConstructLibrary({
   // devDeps: [],             / Build dependencies for this module. /
   // packageName: undefined,  / The "name" in package.json. */
 });
+
+// Ensure we only have a single @types/aws-lambda copy across the dependency tree.
+// Multiple versions can cause TypeScript duplicate identifier errors.
+project.package.addField("resolutions", {
+  "@types/aws-lambda": "8.10.161",
+});
 if (project.github) {
   const buildWorkflow = project.github?.tryFindWorkflow("build");
   if (buildWorkflow && buildWorkflow.file) {
@@ -216,14 +222,16 @@ createPackage({
     "aws-xray-sdk",
     "@aws-sdk/util-dynamodb",
     "@aws-smithy/server-common",
-    "aws-lambda",
     "@aws-smithy/server-apigateway",
     "@aws/app-framework-for-github-apps-on-aws-ssdk",
     "re2-wasm",
     "@octokit/rest",
     "@octokit/types",
   ],
-  devDeps: ["aws-sdk-client-mock"],
+  // NOTE: We only need Lambda types during TypeScript compilation/tests.
+  // Using @types/aws-lambda avoids pulling aws-lambda's runtime package (and its transitives)
+  // into production/bundled dependencies.
+  devDeps: ["aws-sdk-client-mock", "@types/aws-lambda"],
   bundledDeps: [
     "@aws-lambda-powertools/metrics",
     "@aws-sdk/client-dynamodb",
@@ -231,7 +239,6 @@ createPackage({
     "@aws-sdk/client-kms",
     "@aws-sdk/util-dynamodb",
     "aws-xray-sdk",
-    "aws-lambda",
     "re2-wasm",
     "@aws-smithy/server-apigateway",
     "@aws/app-framework-for-github-apps-on-aws-ssdk",

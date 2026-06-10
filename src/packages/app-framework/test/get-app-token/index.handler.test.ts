@@ -2,7 +2,7 @@ import {
   GetAppTokenOutput,
   ServerSideError,
 } from '@aws/app-framework-for-github-apps-on-aws-ssdk';
-import { APIGatewayProxyResultV2 } from 'aws-lambda';
+import type { APIGatewayProxyResultV2 } from 'aws-lambda';
 import { EnvironmentVariables } from '../../src/credential-manager/constants';
 import {
   handlerImpl,

@@ -1,4 +1,4 @@
-import { APIGatewayProxyEventV2 } from 'aws-lambda';
+import type { APIGatewayProxyEventV2 } from 'aws-lambda';
 
 // Helper method used to generate default APIGatewayProxyEventV2 to use as input for handlerImpl testing
 export const apiGatewayEventHelper = ({

@@ -1,4 +1,4 @@
-import { APIGatewayProxyResultV2 } from 'aws-lambda';
+import type { APIGatewayProxyResultV2 } from 'aws-lambda';
 import { EnvironmentVariables } from '../../src/credential-manager/constants';
 import {
   checkEnvironmentImpl,
