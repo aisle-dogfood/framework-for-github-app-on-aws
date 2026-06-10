@@ -8,7 +8,7 @@ import {
   convertEvent,
   convertVersion1Response,
 } from '@aws-smithy/server-apigateway';
-import {
+import type {
   APIGatewayEventRequestContextIAMAuthorizer,
   APIGatewayEventRequestContextV2WithAuthorizer,
   APIGatewayProxyEventV2,

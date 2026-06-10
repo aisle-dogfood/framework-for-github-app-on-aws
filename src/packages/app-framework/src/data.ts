@@ -1,4 +1,4 @@
-import { AttributeValue } from 'aws-lambda';
+import type { AttributeValue } from '@aws-sdk/client-dynamodb';
 import { DataError, NotFound } from './error';
 import { TableOperations } from './tableOperations';
 
